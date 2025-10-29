@@ -1,0 +1,23 @@
+---
+- name: Practice Ansible locally
+  hosts: local
+  gather_facts: true
+  tasks:
+    - name: Ping localhost
+      ping:
+
+    - name: Print debug message
+      debug:
+        msg: "Hello — Ansible is running fine inside WSL!"
+
+    - name: Create a demo file
+      copy:
+        dest: "{{ ansible_env.HOME }}/ansible-taskapi/demo.txt"
+        content: "This file was created by Ansible at {{ ansible_date_time.iso8601 }}"
+
+    - name: Show date and user
+      command: date
+      register: date_out
+
+    - debug:
+        var: date_out.stdout
