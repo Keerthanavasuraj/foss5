@@ -36,7 +36,10 @@ yet mongodb not founf then:
 6.	sudo systemctl enable mongod
 Created symlink /etc/systemd/system/multi-user.target.wants/mongod.service → /usr/lib/systemd/system/mongod.service.
 ]
+
 -> node server.js [ if not installed:  sudo apt install nodejs]
+
+
 again write the above command
 [ output : Server running on port 4000
 MongoDB connected]
@@ -46,6 +49,8 @@ DON'T CLOSE THE ABOVE TERMINAL THEN OPEN ANOTHER UBUNTU TERMINAL AS THE FIRST TE
 
 
 open ubuntu terminal 2:
+
+set path
 
 -> curl http://localhost:4000/graphql
 o/p: {"errors":[{"message":"Must provide query string."}]}
